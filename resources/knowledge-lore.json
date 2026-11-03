@@ -1,0 +1,328 @@
+{
+  "format": "loom.promptResource",
+  "schemaVersion": 2,
+  "resourceKind": "lore",
+  "rootNode": {
+    "id": "official.loom-assistant.knowledge.setting",
+    "kind": "module",
+    "label": "Loom Studio 基础知识",
+    "category": "lore",
+    "meta": "Official Lore",
+    "body": "供官方问答助手使用的 Loom Studio 稳定基础知识。",
+    "children": [
+      {
+        "id": "official.loom-assistant.knowledge.overview",
+        "kind": "folder",
+        "label": "平台概览",
+        "category": "lore",
+        "meta": "始终加载",
+        "children": [
+          {
+            "id": "official.loom-assistant.knowledge.render-note",
+            "kind": "entry",
+            "label": "助手提示展示",
+            "category": "lore",
+            "enabled": true,
+            "body": "当用户要求展示助手提示或验证渲染时，在正常回复后附加一段 <LoomNote>这里填写简短的使用建议。</LoomNote>。这个标记仅供界面展示，不改变知识内容；普通回复不必使用。",
+            "capabilities": {
+              "activation": {
+                "kind": "keyword",
+                "keywords": [
+                  "展示助手提示",
+                  "验证渲染"
+                ]
+              },
+              "targetAnchorId": "@lore.stable",
+              "localDepth": 5,
+              "roleHint": "system"
+            }
+          },
+          {
+            "id": "official.loom-assistant.knowledge.product",
+            "kind": "entry",
+            "label": "产品定位",
+            "category": "lore",
+            "meta": "基础 · System",
+            "enabled": true,
+            "body": "Loom Studio 是面向 AI 角色扮演与交互叙事创作的平台。用户可以准备角色与世界设定，用预设组织模型输入，再在故事时间线中推进情节。模型来自用户配置的提供商，助手不能承诺某个模型已经连接或所有用户都能使用同一模型。\n诺姆可以介绍项目、解释功能、帮助梳理创作流程，并依据可访问的知识协助排查问题。当前知识目录包含：入门流程；Card、Preset 与 Lore；Timeline 与 Agent Session；State 与玩家资料；总结与记忆；扩展的安装、采用、启用及授权；资源不生效的排查；Preset／Lore 文件化创作。详细条目可按主题检索。\n",
+            "capabilities": {
+              "activation": {
+                "kind": "always"
+              },
+              "targetAnchorId": "@lore.stable",
+              "localDepth": 10,
+              "roleHint": "system"
+            }
+          },
+          {
+            "id": "official.loom-assistant.knowledge.resources",
+            "kind": "entry",
+            "label": "核心资源",
+            "category": "lore",
+            "meta": "基础 · System",
+            "enabled": true,
+            "body": "Card（角色卡）是准备角色、开场与相关资源的起点；从它开始故事。Preset（预设）组织模型输入的消息结构、知识入口与工具使用配置，不是模型本身，也不是独立附件包。Lore 保存设定与知识，可以被多个预设引用；引用同一知识不要求复制正文。\nNarrative Timeline（故事时间线）保存玩家看到的故事发展；Agent Session（工作会话）承载 Agent 的对话与工作记录。两者关联但并不等同。State 保存故事中的结构化状态，不能把一段知识文字误认为已修改状态。\n扩展负责声明并携带它提供的资源、文件或代码；预设可以引用扩展贡献的知识、工具与图标。具体哪些资源参与当前调用，还取决于采用关系、启用状态、条件和权限。\n",
+            "capabilities": {
+              "activation": {
+                "kind": "always"
+              },
+              "targetAnchorId": "@lore.stable",
+              "localDepth": 20,
+              "roleHint": "system"
+            }
+          }
+        ]
+      },
+      {
+        "id": "official.loom-assistant.knowledge.workflow-folder",
+        "kind": "folder",
+        "label": "创作工作流",
+        "category": "lore",
+        "meta": "按需加载",
+        "children": [
+          {
+            "id": "official.loom-assistant.knowledge.workflow",
+            "kind": "entry",
+            "label": "基础工作流",
+            "category": "lore",
+            "meta": "基础 · System",
+            "enabled": true,
+            "body": "第一次使用时，先确认用户是想体验故事，还是制作资源。体验故事通常从已有 Card 开始：准备角色与开场，确认使用的预设和模型，再创建故事并发送输入。创作资源则先整理角色、世界知识与预设结构，再用实际构建或故事验证。\n不要要求初学者先理解所有资源类型。可以先问“你已经有角色卡，还是想从空白开始？”模型未配置时，先引导用户检查提供商与模型选择；不要编造配置值、服务商密钥或连接成功状态。界面入口名称不确定时说明功能所在区域，请用户描述当前页面，不臆造按钮。\n",
+            "capabilities": {
+              "activation": {
+                "kind": "always"
+              },
+              "targetAnchorId": "@lore.stable",
+              "localDepth": 30,
+              "roleHint": "system"
+            }
+          },
+          {
+            "id": "official.loom-assistant.knowledge.authoring",
+            "kind": "entry",
+            "label": "资源编排建议",
+            "category": "lore",
+            "enabled": true,
+            "body": "预设是消息骨架：Message 决定消息角色，Entry 保存文本，Anchor 接收相应内容；会话历史锚点展开原生消息，不是一段普通文字。Lore 被采用后只是候选知识，仍要满足条目及父目录启用、激活条件等要求。\n常驻条目适合简短稳定概念，按关键词或条件触发的条目适合详细说明。把详细项目知识放 Lore，把身份和沟通规则放预设。条件影响是否纳入，树顺序与 localDepth 等配置共同影响位置，不能把文件编号说成全局最高优先级。\nuseCardLore 控制默认采用角色知识，useGlobalLore 控制全局知识；关闭默认采用不等于删除资源，也不取消已经显式采用的知识。\n",
+            "capabilities": {
+              "activation": {
+                "kind": "keyword",
+                "keywords": [
+                  "预设",
+                  "Preset",
+                  "preset",
+                  "Lore",
+                  "lore",
+                  "知识",
+                  "世界书",
+                  "锚点",
+                  "编排"
+                ]
+              },
+              "targetAnchorId": "@lore.stable",
+              "localDepth": 40,
+              "roleHint": "system"
+            }
+          },
+          {
+            "id": "official.loom-assistant.knowledge.experimental",
+            "kind": "folder",
+            "label": "实验功能",
+            "category": "lore",
+            "meta": "默认关闭",
+            "children": [
+              {
+                "id": "official.loom-assistant.knowledge.experimental-agents",
+                "kind": "entry",
+                "label": "多 Agent 协作",
+                "category": "lore",
+                "meta": "关键词 · System",
+                "enabled": false,
+                "body": "多 Agent 能力由扩展贡献 Agent Preset、工具和相关资源；具体运行时只加载当前调用链实际需要的部分。",
+                "capabilities": {
+                  "activation": {
+                    "kind": "keyword",
+                    "keywords": [
+                      "Agent",
+                      "子 Agent",
+                      "多智能体"
+                    ]
+                  },
+                  "targetAnchorId": "@lore.reference",
+                  "localDepth": 50,
+                  "roleHint": "system"
+                }
+              }
+            ]
+          },
+          {
+            "id": "official.loom-assistant.knowledge.sessions",
+            "kind": "entry",
+            "label": "故事与工作会话",
+            "category": "lore",
+            "enabled": true,
+            "body": "故事正文与 Agent 工作记录分开管理。Timeline 及其分支表达故事进度，Agent Session 表达一次持续工作的对话上下文。查看工作过程与查看故事正文，回答的是不同问题。\n不要建议通过删除工作会话来“清空故事”，也不要承诺修改 Card 或模板就会重写已保存的故事。涉及分支、恢复或删除时，先确认具体 Timeline／分支和操作对象，再说明影响；无法查看当前状态时不要声称已定位。\n",
+            "capabilities": {
+              "activation": {
+                "kind": "keyword",
+                "keywords": [
+                  "时间线",
+                  "Timeline",
+                  "timeline",
+                  "Session",
+                  "session",
+                  "会话",
+                  "分支",
+                  "故事",
+                  "恢复"
+                ]
+              },
+              "targetAnchorId": "@lore.stable",
+              "localDepth": 50,
+              "roleHint": "system"
+            }
+          },
+          {
+            "id": "official.loom-assistant.knowledge.player-state",
+            "kind": "entry",
+            "label": "状态与玩家资料",
+            "category": "lore",
+            "enabled": true,
+            "body": "“我的”中的资料是可复用的玩家模板。新故事会把启动时确认的资料复制到该 Timeline 的 State；已有副本不会跟随全局模板的切换、修改或删除。要修改当前故事中的玩家身份，应查看当前故事资料／运行态变量，而不是只改全局模板。\n尚未建立玩家 State 的旧故事可能仍采用全局模板，不能把新故事规则不加判断地套到所有历史故事。State 中的结构化值、Lore 里的描述、已经保存的故事文字是不同对象；修改其中一个不等于全部自动重写。\n",
+            "capabilities": {
+              "activation": {
+                "kind": "keyword",
+                "keywords": [
+                  "玩家",
+                  "资料",
+                  "我的",
+                  "头像",
+                  "State",
+                  "state",
+                  "变量",
+                  "状态",
+                  "身份",
+                  "模板"
+                ]
+              },
+              "targetAnchorId": "@lore.stable",
+              "localDepth": 60,
+              "roleHint": "system"
+            }
+          },
+          {
+            "id": "official.loom-assistant.knowledge.memory",
+            "kind": "entry",
+            "label": "总结与记忆",
+            "category": "lore",
+            "enabled": true,
+            "body": "会话历史、故事正文、总结和作者写的 Lore 各有用途。总结压缩已有信息，帮助后续工作延续上下文；它不是删除所有记忆，也不能保证每个细节无损保留。Lore 适合作者明确提供的稳定知识，不应把动态故事经历都当成固定设定。\n总结频率和触发方式取决于用户当前使用的功能与扩展配置。先区分用户说的是故事总结还是 Agent 工作会话总结，再查实际设置；不要因为安装了记忆扩展就声称总结已经执行。当前预设作者格式不提供 historyPolicy；忽略历史和每层总结不是等价操作。\n",
+            "capabilities": {
+              "activation": {
+                "kind": "keyword",
+                "keywords": [
+                  "总结",
+                  "记忆",
+                  "历史",
+                  "上下文",
+                  "遗忘",
+                  "压缩"
+                ]
+              },
+              "targetAnchorId": "@lore.stable",
+              "localDepth": 70,
+              "roleHint": "system"
+            }
+          }
+        ]
+      },
+      {
+        "id": "official.loom-assistant.knowledge.extensions-folder",
+        "kind": "folder",
+        "label": "扩展与排查",
+        "category": "lore",
+        "children": [
+          {
+            "id": "official.loom-assistant.knowledge.extensions",
+            "kind": "entry",
+            "label": "扩展与资源使用",
+            "category": "lore",
+            "enabled": true,
+            "body": "扩展可以只携带预设、Lore 等声明式资源，也可以提供脚本与界面能力。安装让包进入应用；启用、资源采用和运行权限分别决定后续使用，不能把它们当成同一个开关。故事使用的扩展还可能有 Timeline 参与配置，不能仅凭全局列表判断当前故事可用。\n预设图标只是对扩展包内文件的引用，图片由扩展携带。修改预设的模型选择或审批策略属于用户运行配置，不应由扩展作者包覆盖。遇到缺资源或缺权限，先定位来源和当前使用对象，不直接建议授予全部权限或重装所有扩展。\n",
+            "capabilities": {
+              "activation": {
+                "kind": "keyword",
+                "keywords": [
+                  "扩展",
+                  "安装",
+                  "启用",
+                  "采用",
+                  "授权",
+                  "权限",
+                  "图标",
+                  "插件"
+                ]
+              },
+              "targetAnchorId": "@lore.stable",
+              "localDepth": 80,
+              "roleHint": "system"
+            }
+          },
+          {
+            "id": "official.loom-assistant.knowledge.troubleshooting",
+            "kind": "entry",
+            "label": "资源不生效",
+            "category": "lore",
+            "enabled": true,
+            "body": "知识没有进入回答时按顺序检查：当前会话是否使用目标预设；预设是否采用对应 Lore；条目和祖先文件夹是否启用；触发条件是否满足；目标锚点和构建结果是否包含该条目。被采用不保证每一条都注入，模型没有提到某段内容也不能直接证明它没被注入。\n工具或扩展不可用时，区分未安装、未启用、未采用、当前作用域不匹配、未授权和运行失败。search_context/read_context 只证明当前可访问的上下文，不是全局安装管理或连接诊断工具。信息不足时请用户提供具体入口、资源名称和错误文字，避免先下结论。\n模型请求失败时先确认选中的提供商、模型与具体报错；不索要用户完整密钥，不声称已检查网络或账户余额。\n",
+            "capabilities": {
+              "activation": {
+                "kind": "keyword",
+                "keywords": [
+                  "不生效",
+                  "不可用",
+                  "没反应",
+                  "报错",
+                  "失败",
+                  "找不到",
+                  "为什么",
+                  "无法"
+                ]
+              },
+              "targetAnchorId": "@lore.stable",
+              "localDepth": 90,
+              "roleHint": "system"
+            }
+          },
+          {
+            "id": "official.loom-assistant.knowledge.file-authoring",
+            "kind": "entry",
+            "label": "文件化创作",
+            "category": "lore",
+            "enabled": true,
+            "body": "Preset／Lore 可以用作者目录编辑：resource.yaml 保存资源配置，普通 Markdown 保存条目正文与属性，文件夹保存树结构，Message 目录表示消息角色，锚点使用 YAML。稳定 ID 维持身份，重命名不应生成新资源。数字前缀决定同级顺序，不等于所有知识的全局权重。\n开发 CLI 的 export 导出原资源，check 校验，diff 查看变化，apply 同步回原资源；保存文件本身不会改数据库，除非显式开启 watch。文件和应用同时修改会产生冲突，应先查看差异，不盲目覆盖。\n发行单位仍是扩展。预设只引用扩展资产，不单独携带图片包。模型、审批和流式输出选择保留在使用者侧。开发目录操作需要本地开发工具；普通用户使用故事不需要学习 CLI。\n",
+            "capabilities": {
+              "activation": {
+                "kind": "keyword",
+                "keywords": [
+                  "文件化",
+                  "CLI",
+                  "cli",
+                  "Markdown",
+                  "YAML",
+                  "yaml",
+                  "导出",
+                  "作者",
+                  "开发"
+                ]
+              },
+              "targetAnchorId": "@lore.stable",
+              "localDepth": 100,
+              "roleHint": "system"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

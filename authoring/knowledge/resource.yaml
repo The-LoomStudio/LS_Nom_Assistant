@@ -1,0 +1,11 @@
+format: loom.resource.authoring
+schemaVersion: 1
+id: official.loom-assistant.knowledge
+resourceKind: lore
+rootNode:
+  id: official.loom-assistant.knowledge.setting
+  kind: module
+  label: Loom Studio 基础知识
+  category: lore
+  meta: Official Lore
+  body: 供官方问答助手使用的 Loom Studio 稳定基础知识。

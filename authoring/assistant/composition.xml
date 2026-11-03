@@ -1,0 +1,20 @@
+<Preset>
+  <Message id="official.loom-assistant.extension.message-system" name="System Message" category="preset" meta="message.system" role="system">
+    <Entry src="./010-助手行为.md" />
+    <Slot id="official.loom-assistant.extension.virtual-preset-system" name="@preset.system" category="preset" meta="preset.virtual" anchor="@preset.system" />
+    <Slot id="official.loom-assistant.extension.virtual-setting-stable" name="@lore.stable" category="preset" meta="preset.virtual" anchor="@lore.stable" />
+    <Slot id="official.loom-assistant.extension.virtual-tools" name="@chat.tools" category="preset" meta="preset.virtual" anchor="@chat.tools" />
+    <Slot id="official.loom-assistant.extension.virtual-fresh-tail" name="@fresh.tail" category="preset" meta="preset.virtual" anchor="@fresh.tail" />
+  </Message>
+  <Message id="official.loom-assistant.extension.message-narrative" name="外部故事正文" category="preset" meta="message.system" role="system">
+    <Slot id="official.loom-assistant.extension.virtual-narrative" name="@chat.narrative" category="preset" meta="preset.virtual" anchor="@chat.narrative" />
+  </Message>
+  <Slot id="official.loom-assistant.extension.virtual-session" name="会话历史" category="preset" anchor="@chat.session" />
+  <Message id="official.loom-assistant.extension.message-post-session" name="Post Session Message" category="preset" meta="message.system" role="system">
+    <Slot id="official.loom-assistant.extension.virtual-setting-lower" name="@lore.lower" category="preset" meta="preset.virtual" anchor="@lore.lower" />
+    <Slot id="official.loom-assistant.extension.virtual-post-session" name="@chat.session.post" category="preset" meta="preset.virtual" anchor="@chat.session.post" />
+  </Message>
+  <Message id="official.loom-assistant.extension.message-user" name="User Input Message" category="preset" meta="message.user" role="user">
+    <Slot id="official.loom-assistant.extension.virtual-input" name="@chat.input" category="preset" meta="preset.virtual" anchor="@chat.input" />
+  </Message>
+</Preset>

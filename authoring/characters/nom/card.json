@@ -1,0 +1,22 @@
+{
+  "config": {
+    "name": "诺姆",
+    "extensionDependencies": [
+      {
+        "id": "official.loom-assistant",
+        "version": "^1.0.0",
+        "target": "global"
+      }
+    ],
+    "defaultPreset": {
+      "packageId": "official.loom-assistant",
+      "contributionId": "official.loom-assistant.preset",
+      "target": "global"
+    }
+  },
+  "description": "card/description.md",
+  "opening": {
+    "id": "official.loom-assistant.character.nom.opening",
+    "content": "opening/0.md"
+  }
+}

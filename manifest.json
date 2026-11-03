@@ -1,0 +1,155 @@
+{
+  "manifestVersion": 2,
+  "id": "official.loom-assistant",
+  "version": "1.0.0",
+  "displayName": "Loom Assistant",
+  "description": "Loom Studio 官方问答助手，包含辅助预设与脚本资源验证",
+  "author": "Loom Studio",
+  "icon": "./icon.png",
+  "engines": {
+    "studio": "^0.1.0"
+  },
+  "tags": [
+    "assistant",
+    "preset",
+    "example"
+  ],
+  "contributes": {
+    "loomScripts": [
+      {
+        "id": "assistant-script",
+        "source": "./resources/assistant.loom.js"
+      }
+    ],
+    "transformRules": [
+      {
+        "id": "assistant-note",
+        "source": "./resources/assistant-note.rule.json"
+      },
+      {
+        "id": "character-status",
+        "source": "./resources/character-status.rule.json"
+      },
+      {
+        "id": "nom-dialogue",
+        "source": "./resources/nom-dialogue.rule.json"
+      }
+    ],
+    "textExtractors": [
+      {
+        "id": "loom.character-status",
+        "source": "./resources/character-status.extractor.json"
+      }
+    ],
+    "promptResources": [
+      {
+        "id": "official.loom-assistant.preset",
+        "resourceKind": "preset",
+        "source": "./resources/assistant-preset.json",
+        "scriptMounts": [
+          {
+            "scriptId": "assistant-script"
+          }
+        ],
+        "loreMounts": [
+          {
+            "resourceId": "official.loom-assistant.knowledge"
+          }
+        ],
+        "textUses": [
+          {
+            "kind": "rule",
+            "reference": {
+              "kind": "package",
+              "contributionId": "assistant-note"
+            },
+            "enabled": true
+          },
+          {
+            "kind": "rule",
+            "reference": {
+              "kind": "package",
+              "contributionId": "character-status"
+            },
+            "enabled": true
+          },
+          {
+            "kind": "extractor",
+            "reference": {
+              "kind": "package",
+              "contributionId": "loom.character-status"
+            },
+            "enabled": true
+          },
+          {
+            "kind": "rule",
+            "reference": {
+              "kind": "package",
+              "contributionId": "nom-dialogue"
+            },
+            "enabled": true
+          }
+        ],
+        "toolMounts": [
+          {
+            "reference": {
+              "kind": "host",
+              "toolId": "official/search_context"
+            },
+            "orderIndex": 0,
+            "defaultEnabled": true
+          },
+          {
+            "reference": {
+              "kind": "host",
+              "toolId": "official/read_context"
+            },
+            "orderIndex": 1,
+            "defaultEnabled": true
+          }
+        ]
+      },
+      {
+        "id": "official.loom-assistant.knowledge",
+        "resourceKind": "lore",
+        "source": "./resources/knowledge-lore.json"
+      }
+    ],
+    "characters": [
+      {
+        "id": "nom",
+        "name": "诺姆 · Loom Studio 助手",
+        "description": "与诺姆开始聊天，了解 Loom Studio、学习功能与整理操作思路。",
+        "preview": "./resources/characters/nom-avatar.png",
+        "source": "./resources/characters/nom.zip"
+      }
+    ]
+  },
+  "modules": [
+    {
+      "id": "nom-dialogue",
+      "runtime": "client",
+      "entry": "./nom-dialogue.js",
+      "contributes": {
+        "renderers": [
+          {
+            "id": "nom.dialogue.narrative",
+            "name": "诺姆对话",
+            "surface": "narrative.entry.inline",
+            "instanceScope": "node",
+            "adapter": "shadow",
+            "fallback": "hidden"
+          },
+          {
+            "id": "nom.dialogue.agent",
+            "name": "诺姆对话",
+            "surface": "agent.message.inline",
+            "instanceScope": "message",
+            "adapter": "shadow",
+            "fallback": "hidden"
+          }
+        ]
+      }
+    }
+  ]
+}

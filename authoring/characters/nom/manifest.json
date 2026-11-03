@@ -1,0 +1,23 @@
+{
+  "schema": "loom.cardBundle.zip.v2",
+  "extensionPackages": [],
+  "resources": {
+    "metadata": {
+      "schemaVersion": 4,
+      "artifactId": "official.loom-assistant.character.nom",
+      "displayName": "诺姆 · Loom Studio 助手",
+      "description": "Loom Studio 看板娘与产品向导。",
+      "metadata": {}
+    },
+    "card": "card.json",
+    "contextAssets": []
+  },
+  "media": {
+    "avatar": "assets/avatar.png"
+  },
+  "mediaTypes": {
+    "assets/avatar.png": "image/png"
+  },
+  "extensionPayloads": [],
+  "scriptAttachments": []
+}

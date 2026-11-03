@@ -1,0 +1,32 @@
+format: loom.resource.authoring
+schemaVersion: 1
+id: official.loom-assistant.preset
+resourceKind: preset
+rootNode:
+  id: official.loom-assistant.extension.preset
+  kind: module
+  label: 诺姆 · Loom Studio 助手
+  category: preset
+  meta: Official Composition Preset
+  body: Loom Studio 官方问答助手的 Prompt 结构、标准 Zone 与默认排序。
+metadata:
+  icon:
+    kind: package
+    packageId: official.loom-assistant
+    path: icon.png
+useCardLore: false
+useGlobalLore: false
+loreMounts:
+  - kind: package
+    contributionId: official.loom-assistant.knowledge
+toolMounts:
+  - reference:
+      kind: host
+      toolId: official/search_context
+    orderIndex: 0
+    defaultEnabled: true
+  - reference:
+      kind: host
+      toolId: official/read_context
+    orderIndex: 1
+    defaultEnabled: true
