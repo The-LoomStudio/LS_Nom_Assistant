@@ -30,3 +30,8 @@ toolMounts:
       toolId: official/read_context
     orderIndex: 1
     defaultEnabled: true
+  - reference:
+      kind: host
+      toolId: official/codeact_json
+    orderIndex: 2
+    defaultEnabled: true

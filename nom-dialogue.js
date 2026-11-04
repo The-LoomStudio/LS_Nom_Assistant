@@ -3,7 +3,7 @@ const expressions = Object.freeze({
   smile: 'assets/expressions/smile.png', happy: 'assets/expressions/smile.png',
   thinking: 'assets/expressions/thinking.png', done: 'assets/expressions/done.png',
 })
-const pattern = /\[nom-dialogue\|([^|<>\r\n]*)\|([^<>]*?)\|\/nom-dialogue\]/g
+const pattern = /<nom\|([^|<>\r\n]*)\|([^<>]*?)>/g
 
 export async function projectDialogue(context) {
   const matches = new Map()

@@ -90,7 +90,7 @@ pnpm exec tsx scripts/pack/build-extension-authoring.ts \
 - 人设语气：相邻 Website `src/components/nom-guide/home-guide.ts` 的既有中文导览；只复用看板娘身份及温和陪伴语气，不新增人物身世。
 - 资源与采用语义：[PromptBuild](../../../docs/architecture/application/prompt-build/README.md)。
 - 模板与故事副本：[玩家资料](../../../docs/architecture/application/user-profiles.md)。
-- 当前作者工作流：[文件化计划](../../../docs/workbench/plans/resource-authoring-dx-plan.md)。
+- 当前作者工作流：[文件化计划](../../../docs/archive/plans/resource-authoring-dx-plan.md)。
 - 工具范围：`official/search_context`、`official/read_context` 的宿主实现只读取当前可访问上下文，不提供全局安装或提供商诊断。
 
 初次内容构建时发现 toolMounts 仅支持本包，故当时未挂载知识检索工具。该限制已由下述工具引用补全解决；保留“只有本轮工具实际可用时才检索”的行为约束。
@@ -130,7 +130,7 @@ pnpm exec tsx scripts/pack/build-extension-authoring.ts \
 
 ## 诺姆对话块试验
 
-原始消息使用 `<nom|smile|对白>`；支持 smile / happy、thinking、done。完整标记才由 `nom-dialogue` 展示正则转为 `[nom-dialogue|表情|对白|/nom-dialogue]`，Client 模块的 Shadow DOM Renderer 接收该标记、选择本包图片并排成左右布局。此路径不使用 HTML iframe，也不开放其网络权限。
+原始消息使用 `<nom|smile|对白>`；支持 smile / happy、thinking、done。Client 模块的 Shadow DOM Renderer 直接匹配完整的 `<nom|表情|对白>`，选择本包图片并排成左右布局，不经过转换正则或中间文本标记。旧安装请停用已导入的“诺姆对话标记”规则，避免原文被旧规则改写。此路径不使用 HTML iframe，也不开放其网络权限。
 
 图片来自 Website 的 bust/smile、thinking、thumbs-up，复制到本包 assets/expressions；使用 files.url 自动跟随文件修订及安装范围。对白以 textContent 写入，禁止 HTML 执行。未知表情使用微笑，图片加载失败隐藏图片但保留对白。对白允许换行，不允许尖括号或内部结束标记；代码块示例不应使用实际对话标记。
 
@@ -143,3 +143,14 @@ pnpm exec tsx scripts/pack/build-extension-authoring.ts \
 ### Preset XML 编排（2026-11-02）
 
 `authoring/assistant/composition.xml` 按顺序表达 Message、Slot 和正文引用；`010-助手行为.md` 保存正文及稳定条目 ID。改名或移动正文时同步修改 Entry src，数字前缀仅辅助浏览。Message 不再用目录表示。资源配置仍在 resource.yaml，Lore 仍使用原目录格式。构建命令不变；本次迁移前后领域树与安装产物等价，不需要为了格式迁移重装已有预设。
+
+
+## 2026-11-03：样例交付与接续
+
+本页作为诺姆样例使用与维护文档保留，不再充当整个资源作者工程的活动计划。Preset/Lore 文件化与 CLI 首版已归档；随包角色目录 W1–W3 已交付，远程目录及跨包 RPC/脚本依赖仍延期。
+
+对话展示已接通 Narrative、侧边 Agent 聊天及时间线 Agent 对话。Website 风格使用左侧独立立绘、右侧白色尖角气泡；预设提供 smile/thinking/done 表及格式说明，未知表情退回微笑。Narrative 实际页面已确认渲染与图片加载；后续样式及 Agent 时间线修复不能视为全部界面验收完成。
+
+预设现已挂载 official/codeact_json，可申请本轮全局角色资源作者视图，读取/修改其他角色引用的既有 Preset/Lore；全局范围及写入分别审批，不含创建角色卡、修改角色基本资料或其他聊天历史。安装实例需显式更新资源才能采用新预设。全局作者真实 UI 审批和模型行为仍待验收。
+
+助手目录已由主仓库忽略，独立仓库尚未建立；本次文档归档不执行建库、发布或 Git push。
