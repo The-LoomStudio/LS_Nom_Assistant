@@ -3,8 +3,16 @@
   "id": "official.loom-assistant",
   "version": "1.0.0",
   "displayName": "Loom Assistant",
-  "description": "Loom Studio 官方问答助手，包含辅助预设与脚本资源验证",
+  "description": "Loom Studio 官方问答助手「诺姆」，提供产品引导预设、知识库与对话气泡渲染",
   "author": "Loom Studio",
+  "repository": "https://github.com/The-LoomStudio/LS_Nom_Assistant",
+  "distribution": {
+    "kind": "git",
+    "url": "https://github.com/The-LoomStudio/LS_Nom_Assistant.git"
+  },
+  "update": {
+    "manifestUrl": "https://raw.githubusercontent.com/The-LoomStudio/LS_Nom_Assistant/main/manifest.json"
+  },
   "icon": "./icon.png",
   "engines": {
     "studio": "^0.1.0"
@@ -12,29 +20,14 @@
   "tags": [
     "assistant",
     "preset",
-    "example"
+    "official",
+    "nom"
   ],
   "contributes": {
-    "loomScripts": [
-      {
-        "id": "assistant-script",
-        "source": "./resources/assistant.loom.js"
-      }
-    ],
     "transformRules": [
       {
         "id": "assistant-note",
         "source": "./resources/assistant-note.rule.json"
-      },
-      {
-        "id": "character-status",
-        "source": "./resources/character-status.rule.json"
-      }
-    ],
-    "textExtractors": [
-      {
-        "id": "loom.character-status",
-        "source": "./resources/character-status.extractor.json"
       }
     ],
     "promptResources": [
@@ -42,14 +35,13 @@
         "id": "official.loom-assistant.preset",
         "resourceKind": "preset",
         "source": "./resources/assistant-preset.json",
-        "scriptMounts": [
-          {
-            "scriptId": "assistant-script"
-          }
-        ],
         "loreMounts": [
           {
-            "resourceId": "official.loom-assistant.knowledge"
+            "reference": {
+              "kind": "package",
+              "contributionId": "official.loom-assistant.knowledge"
+            },
+            "orderIndex": 0
           }
         ],
         "textUses": [
@@ -58,22 +50,6 @@
             "reference": {
               "kind": "package",
               "contributionId": "assistant-note"
-            },
-            "enabled": true
-          },
-          {
-            "kind": "rule",
-            "reference": {
-              "kind": "package",
-              "contributionId": "character-status"
-            },
-            "enabled": true
-          },
-          {
-            "kind": "extractor",
-            "reference": {
-              "kind": "package",
-              "contributionId": "loom.character-status"
             },
             "enabled": true
           }
